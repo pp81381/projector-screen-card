@@ -475,12 +475,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lit-labs/motion@npm:1.0.7":
-  version: 1.0.7
-  resolution: "@lit-labs/motion@npm:1.0.7"
+"@lit-labs/motion@npm:1.1.0":
+  version: 1.1.0
+  resolution: "@lit-labs/motion@npm:1.1.0"
   dependencies:
     lit: "npm:^3.1.2"
-  checksum: 10c0/0b2f68227d5f55a98e5924ecf003238b87e270276d8b996f7b6094cdd505b14099d75a030c6365cf5abb206a813636e5fd065a698140e0f094ead2f578ed3bef
+    wobble: "npm:^1.5.1"
+  checksum: 10c0/62654bdda95487407887e5d2baacb3c0b9858f56b73b567a5f7e8470b6451befa3da126738b8b1247a4e2fbf93b9d2785565b84d267ebb9266d019cd0ceb6032
   languageName: node
   linkType: hard
 
@@ -1275,7 +1276,7 @@ __metadata:
   dependencies:
     "@eslint/js": "npm:^10.0.1"
     "@lit-labs/context": "npm:0.5.1"
-    "@lit-labs/motion": "npm:1.0.7"
+    "@lit-labs/motion": "npm:1.1.0"
     "@lit-labs/observers": "npm:2.1.0"
     "@lit-labs/virtualizer": "npm:2.0.12"
     "@rollup/plugin-commonjs": "npm:^26.0.0"
@@ -3955,6 +3956,13 @@ __metadata:
   bin:
     node-which: bin/which.js
   checksum: 10c0/7e710e54ea36d2d6183bee2f9caa27a3b47b9baf8dee55a199b736fcf85eab3b9df7556fca3d02b50af7f3dfba5ea3a45644189836df06267df457e354da66d5
+  languageName: node
+  linkType: hard
+
+"wobble@npm:^1.5.1":
+  version: 1.5.1
+  resolution: "wobble@npm:1.5.1"
+  checksum: 10c0/9071ed784254aa999d41529111bc8262eabbb836eba1be42a861a1e3b204c0728b4dd6e381c11e5760b227f4b4703b7c1633e3954c88a6c6c656483d99d153ec
   languageName: node
   linkType: hard
 
