@@ -3,6 +3,7 @@
 /dist
 homeassistant/
 .devcontainer/config/.storage/
+.devcontainer/config/.cache/
 .devcontainer/config/tts/
 .devcontainer/config/*.db*
 .devcontainer/config/*.log*

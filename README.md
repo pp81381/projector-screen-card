@@ -1,12 +1,12 @@
-# Boilerplate Card
+# Projector Screen Card
 
-A community-driven boilerplate of best practices for Home Assistant Lovelace custom cards.
+A card for visualising and controlling a projector screen with or without a mask.
 
 [![GitHub Release][releases-shield]][releases]
 [![License][license-shield]](LICENSE)
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg?style=for-the-badge)](https://github.com/custom-components/hacs)
 [![GitHub Activity][commits-shield]][commits]
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=boilerplate-card&category=plugin)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pp81381&repository=projector-screen-card&category=plugin)
 
 ---
 
@@ -18,7 +18,6 @@ This project is a fully-featured starting point for building your own custom Lov
 - Multiple entity support
 - Conditional card visibility based on entity states
 - Custom attribute display with label and unit overrides
-- Multiple layout modes (vertical, horizontal) and display modes (card, badge)
 - Comprehensive tap / hold / double-tap action support with repeat and haptic feedback
 - Skeleton loading state while `hass` initialises
 - Responsive design and theme-aware CSS custom properties
@@ -34,22 +33,22 @@ Since Home Assistant 2026.11, HACS ships with Home Assistant as the **Marketplac
 ### Marketplace / HACS (recommended)
 
 1. Open **Settings** → **Marketplace** on Home Assistant 2026.11 or later, or open HACS on an older version.
-2. Search for **Boilerplate Card** and select it.
+2. Search for **Projector Screen Card** and select it.
 3. Select **Download**, then reload your browser.
 
 You can also open this repository straight from your own instance:
 
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=boilerplate-card&category=plugin)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pp81381&repository=projector-screen-card&category=plugin)
 
 ### Manual
 
-1. Download `boilerplate-card.js` from the [latest release][releases].
-2. Copy it to `<config>/www/boilerplate-card.js`.
+1. Download `projector-screen-card.js` from the [latest release][releases].
+2. Copy it to `<config>/www/projector-screen-card.js`.
 3. Add a resource entry in your dashboard settings:
 
 ```yaml
 resources:
-  - url: /local/boilerplate-card.js
+  - url: /local/projector-screen-card.js
     type: module
 ```
 
@@ -62,23 +61,18 @@ resources:
 ### Minimal example
 
 ```yaml
-type: custom:boilerplate-card
+type: custom:projector-screen-card
 entity: light.living_room
 ```
 
 ### Full example
 
 ```yaml
-type: custom:boilerplate-card
+type: custom:projector-screen-card
 entity: light.living_room
 name: Living Room
 icon: mdi:ceiling-light
-layout: vertical
-display_mode: card
-card_style: default
 accent_color: [255, 152, 0]
-attribute_limit: 3
-show_timestamps: true
 tap_action:
   action: toggle
 hold_action:
@@ -94,15 +88,13 @@ double_tap_action:
 
 ### Core
 
-| Name           | Type    | Required     | Description                                      | Default           |
-| -------------- | ------- | ------------ | ------------------------------------------------ | ----------------- |
-| `type`         | string  | **Required** | `custom:boilerplate-card`                        |                   |
-| `entity`       | string  | **Optional** | Primary HA entity ID                             | `none`            |
+| Name           | Type    | Required     | Description                                      | Default              |
+| -------------- | ------- | ------------ | ------------------------------------------------ | -------------------- |
+| `type`         | string  | **Required** | `custom:projector-screen-card`                   |                      |
+| `entity`       | string  | **Optional** | Primary HA entity ID                             | `none`               |
 | `name`         | string  | **Optional** | Card title override                              | Entity friendly name |
-| `icon`         | string  | **Optional** | MDI icon override (e.g. `mdi:lightbulb`)         | Domain default    |
-| `area`         | string  | **Optional** | HA area to associate with the card               | `none`            |
-| `show_error`   | boolean | **Optional** | Render the error card template (for testing)     | `false`           |
-| `show_warning` | boolean | **Optional** | Render the warning banner template (for testing) | `false`           |
+| `icon`         | string  | **Optional** | MDI icon override (e.g. `mdi:lightbulb`)         | Domain default       |
+| `area`         | string  | **Optional** | HA area to associate with the card               | `none`               |
 
 ### Actions
 
@@ -116,39 +108,20 @@ double_tap_action:
 
 | Name              | Type   | Required     | Description                                                                             | Default     |
 | ----------------- | ------ | ------------ | --------------------------------------------------------------------------------------- | ----------- |
-| `action`          | string | **Required** | `more-info` `toggle` `navigate` `url` `call-service` `fire-dom-event` `none`           | `more-info` |
-| `navigation_path` | string | **Optional** | Path for `navigate` (e.g. `/lovelace/0/`)                                              | `none`      |
+| `action`          | string | **Required** | `more-info` `toggle` `navigate` `url` `call-service` `fire-dom-event` `none`            | `more-info` |
+| `navigation_path` | string | **Optional** | Path for `navigate` (e.g. `/lovelace/0/`)                                               | `none`      |
 | `url_path`        | string | **Optional** | URL for `url` action — opens in a new tab                                               | `none`      |
-| `service`         | string | **Optional** | Service for `call-service` (e.g. `light.turn_on`)                                      | `none`      |
+| `service`         | string | **Optional** | Service for `call-service` (e.g. `light.turn_on`)                                       | `none`      |
 | `service_data`    | object | **Optional** | Service data payload for `call-service`                                                 | `none`      |
-| `haptic`          | string | **Optional** | Haptic feedback: `success` `warning` `failure` `light` `medium` `heavy` `selection`    | `none`      |
-| `repeat`          | number | **Optional** | Repeat interval in ms while held (`hold_action` only)                                  | `none`      |
+| `haptic`          | string | **Optional** | Haptic feedback: `success` `warning` `failure` `light` `medium` `heavy` `selection`     | `none`      |
+| `repeat`          | number | **Optional** | Repeat interval in ms while held (`hold_action` only)                                   | `none`      |
 | `repeat_limit`    | number | **Optional** | Maximum number of repeats (`hold_action` only)                                          | `none`      |
 
 ### Appearance
 
-| Name           | Type     | Required     | Description                                                              | Default              |
-| -------------- | -------- | ------------ | ------------------------------------------------------------------------ | -------------------- |
-| `layout`       | string   | **Optional** | `vertical` (stacked) or `horizontal` (icon + info + actions in one row) | `vertical`           |
-| `display_mode` | string   | **Optional** | `card` (full ha-card) or `badge` (compact inline chip)                  | `card`               |
-| `card_style`   | string   | **Optional** | `default` `compact` `detailed` `minimal`                                | `default`            |
-| `accent_color` | [r, g, b] | **Optional** | RGB accent color applied via `--card-accent-color`                     | Theme primary color  |
-
-#### Card styles
-
-| Value      | Effect                                             |
-| ---------- | -------------------------------------------------- |
-| `default`  | Standard padding and font sizes                    |
-| `compact`  | Reduced padding and smaller text                   |
-| `detailed` | Enlarged text, bigger icon, extra padding          |
-| `minimal`  | Entity row only — attributes and timestamps hidden |
-
-### Display
-
-| Name              | Type    | Required     | Description                                         | Default |
-| ----------------- | ------- | ------------ | --------------------------------------------------- | ------- |
-| `attribute_limit` | number  | **Optional** | Maximum number of attributes to display (`0` = none). Shown as a slider (0–10) in the visual editor. | `3`     |
-| `show_timestamps` | boolean | **Optional** | Show last changed / last updated timestamps         | `true`  |
+| Name           | Type      | Required     | Description                                                              | Default              |
+| -------------- | --------- | ------------ | ------------------------------------------------------------------------ | -------------------- |
+| `accent_color` | [r, g, b] | **Optional** | RGB accent color applied via `--card-accent-color`                       | Theme primary color  |
 
 ---
 
@@ -179,7 +152,7 @@ The devcontainer gives you a full HA development environment in one click with n
 
 ```bash
 # 1. Clone or use the GitHub "Use this template" button
-git clone https://github.com/custom-cards/boilerplate-card.git my-card
+git clone https://github.com/custom-cards/projector-screen-card.git my-card
 cd my-card
 
 # 2. Install dependencies
@@ -196,11 +169,11 @@ Then add your local file as a Lovelace resource:
 
 ```yaml
 resources:
-  - url: /local/boilerplate-card.js
+  - url: /local/projector-screen-card.js
     type: module
 ```
 
-Copy or symlink `dist/boilerplate-card.js` into your HA `www/` folder, or use the devcontainer where this is handled automatically.
+Copy or symlink `dist/projector-screen-card.js` into your HA `www/` folder, or use the devcontainer where this is handled automatically.
 
 ### Available scripts
 
@@ -213,9 +186,9 @@ Copy or symlink `dist/boilerplate-card.js` into your HA `www/` folder, or use th
 
 ### Project structure
 
-```
+```text
 src/
-├── boilerplate-card.ts          # Main card element — LitElement subclass
+├── projector-screen-card.ts          # Main card element — LitElement subclass
 ├── editor.ts                    # Visual editor — implements LovelaceCardEditor
 ├── types.ts                     # TypeScript interfaces for all config fields
 ├── const.ts                     # CARD_VERSION constant
@@ -226,16 +199,16 @@ src/
         ├── en.json              # English strings
         └── nb.json              # Norwegian strings
 dist/
-└── boilerplate-card.js          # Build output — serve this to HA
+└── projector-screen-card.js          # Build output — serve this to HA
 ```
 
-### Adapting the boilerplate for your own card
+### Adapting the projector-screen-card for your own card
 
 Search the codebase for `TODO` — every required change is marked. The key steps in order:
 
-1. **Rename the element** — change `boilerplate-card` everywhere: the `@customElement` decorator, the `customCards.push` entry, the editor tag name in `getConfigElement`, and your YAML `type:` field.
-2. **Define config fields** — add your options to `BoilerplateCardConfig` in `types.ts`.
-3. **Validate and set defaults** — update `setConfig()` in `boilerplate-card.ts`. Throw for missing required fields; spread sensible defaults for optional ones.
+1. **Rename the element** — change `projector-screen-card` everywhere: the `@customElement` decorator, the `customCards.push` entry, the editor tag name in `getConfigElement`, and your YAML `type:` field.
+2. **Define config fields** — add your options to `ProjectorScreenCardConfig` in `types.ts`.
+3. **Validate and set defaults** — update `setConfig()` in `projector-screen-card.ts`. Throw for missing required fields; spread sensible defaults for optional ones.
 4. **Update `getStubConfig`** — return a minimal valid config so the card picker renders something immediately without the editor.
 5. **Build your render** — replace `_renderContent()` and `_renderAttributes()` with your domain-specific templates.
 6. **Update the visual editor** — add your config fields to the relevant accordion section in `editor.ts`. Use `ha-selector` for type-safe inputs that match HA's UI conventions.
@@ -296,13 +269,13 @@ private _handleAction(ev: ActionHandlerEvent): void {
 The Marketplace and HACS read this repository as one item of type `plugin`:
 
 - `hacs.json` in the root with at least `name`. Legacy keys such as `render_readme` are ignored, so don't copy them.
-- The module is found by name. `boilerplate-card.js` matches the repository name, so `filename` is optional here.
-- It is looked for in the assets of the latest release first, then the repository root, then `dist`. The release workflow builds and uploads `dist/boilerplate-card.js` as a release asset, so every release carries its own build.
+- The module is found by name. `projector-screen-card.js` matches the repository name, so `filename` is optional here.
+- It is looked for in the assets of the latest release first, then the repository root, then `dist`. The release workflow builds and uploads `dist/projector-screen-card.js` as a release asset, so every release carries its own build.
 - Do not set `content_in_root` to `true`: with it, release assets and `dist` are ignored.
 - GitHub needs a description, topics and issues enabled, and the README needs images — the catalog review checks all of these.
 - `.github/workflows/validate.yaml` runs `hacs/action` with `category: "plugin"`. The catalog requires it to pass with no `ignore` entries.
 - Publish a full GitHub release; a tag alone is not enough. Users see the release notes in their update entity.
-- For a multi-file build, attach a ZIP named like the JavaScript file (`boilerplate-card.zip`). That needs Home Assistant 2026.12, so keep the single-file build next to it.
+- For a multi-file build, attach a ZIP named like the JavaScript file (`projector-screen-card.zip`). That needs Home Assistant 2026.12, so keep the single-file build next to it.
 
 ### Contributing
 
@@ -322,10 +295,11 @@ Clear your browser cache or do a hard reload (`Ctrl+Shift+R` / `Cmd+Shift+R`).
 Your bundler is transpiling Lit's class syntax down to ES5. Ensure `rollup.config.js` has `terser({ ecma: 2020 })` and `typescript({ compilerOptions: { target: 'ES2022' } })`.
 
 **Visual editor not opening**
-Check the browser console for import errors from the dynamic `import('./editor')` in `getConfigElement`. Also confirm the `boilerplate-card-editor` custom element tag matches what `getConfigElement` creates.
+Check the browser console for import errors from the dynamic `import('./editor')` in `getConfigElement`. Also confirm the `projector-screen-card-editor` custom element tag matches what `getConfigElement` creates.
 
 **Card stuck on skeleton / not rendering**
 `shouldUpdate` may be returning `false` before `hass` is ready. The safest implementation for a single entity is:
+
 ```typescript
 protected shouldUpdate(changedProps: PropertyValues): boolean {
   if (!this.config) return false;
@@ -338,9 +312,9 @@ See the [thomasloven wiki][troubleshooting].
 
 ---
 
-[commits-shield]: https://img.shields.io/github/commit-activity/y/custom-cards/boilerplate-card.svg?style=for-the-badge
-[commits]: https://github.com/custom-cards/boilerplate-card/commits/master
-[license-shield]: https://img.shields.io/github/license/custom-cards/boilerplate-card.svg?style=for-the-badge
-[releases-shield]: https://img.shields.io/github/release/custom-cards/boilerplate-card.svg?style=for-the-badge
-[releases]: https://github.com/custom-cards/boilerplate-card/releases
+[commits-shield]: https://img.shields.io/github/commit-activity/y/custom-cards/projector-screen-card.svg?style=for-the-badge
+[commits]: https://github.com/custom-cards/projector-screen-card/commits/master
+[license-shield]: https://img.shields.io/github/license/custom-cards/projector-screen-card.svg?style=for-the-badge
+[releases-shield]: https://img.shields.io/github/release/custom-cards/projector-screen-card.svg?style=for-the-badge
+[releases]: https://github.com/custom-cards/projector-screen-card/releases
 [troubleshooting]: https://github.com/thomasloven/hass-config/wiki/Lovelace-Plugins

@@ -2,20 +2,19 @@
 // Uses custom-cards/custom-card-devcontainer image for Home Assistant + Dev environment
 {
   "name": "Home Assistant Custom Card Dev",
-
   // Use published devcontainer image
   "image": "ghcr.io/custom-cards/custom-card-devcontainer:latest",
   "remoteUser": "vscode",
-
   // Forward Home Assistant port
-  "forwardPorts": [8123],
+  "forwardPorts": [
+    8123
+  ],
   "portsAttributes": {
     "8123": {
       "label": "Home Assistant",
       "onAutoForward": "notify"
     }
   },
-
   // Container environment variables for Home Assistant setup
   "containerEnv": {
     "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
@@ -25,13 +24,11 @@
     // Keep the Home Assistant config inside the workspace instead of bind-mounting it,
     // so this also works with "Clone Repository in Container Volume"
     "HASS_CONFIG_DIR": "${containerWorkspaceFolder}/.devcontainer/config",
-    "LOVELACE_REMOTE_FILES": "http://localhost:5000/boilerplate-card.js"
+    "LOVELACE_REMOTE_FILES": "http://localhost:5000/projector-screen-card.js"
   },
-
   // Setup Home Assistant and install dependencies
   "postCreateCommand": "container setup && corepack enable && yarn install",
   "postStartCommand": "container launch & yarn start & wait",
-
   // VS Code extensions for development
   "customizations": {
     "vscode": {
@@ -39,7 +36,7 @@
         "github.vscode-github-actions",
         "github.vscode-pull-request-github",
         "bierner.lit-html",
-        "redhat.vscode-yaml", 
+        "redhat.vscode-yaml",
         "esbenp.prettier-vscode"
       ],
       "settings": {

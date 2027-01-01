@@ -1,9 +1,9 @@
 {
-  "name": "boilerplate-card",
+  "name": "projector-screen-card",
   "type": "module",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "packageManager": "yarn@4.12.0",
-  "description": "Lovelace boilerplate-card",
+  "description": "Lovelace projector-screen-card",
   "keywords": [
     "home-assistant",
     "homeassistant",
@@ -12,16 +12,16 @@
     "lovelace",
     "custom-cards"
   ],
-  "module": "boilerplate-card.js",
-  "repository": "https://github.com/custom-cards/boilerplate-card.git",
-  "author": "Ian Richardson <iantrich@gmail.com>",
+  "module": "projector-screen-card.js",
+  "repository": "https://github.com/pp81381/projector-screen-card",
+  "author": "Phil Porter",
   "license": "MIT",
   "dependencies": {
     "@lit-labs/context": "0.5.1",
     "@lit-labs/motion": "1.0.7",
     "@lit-labs/observers": "2.1.0",
     "@lit-labs/virtualizer": "2.0.12",
-    "custom-card-helpers": "2.0.0",
+    "custom-card-helpers": "2.2.1",
     "home-assistant-js-websocket": "9.9.0",
     "lit": "^3.3.3"
   },

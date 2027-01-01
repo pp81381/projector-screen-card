@@ -16,7 +16,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: "24"
 
       - name: Validate release tag is semver
         run: |
@@ -73,7 +73,7 @@ jobs:
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: dist/boilerplate-card.js
-          asset_name: boilerplate-card.js
+          file: dist/projector-screen-card.js
+          asset_name: projector-screen-card.js
           tag: ${{ github.ref }}
           overwrite: true

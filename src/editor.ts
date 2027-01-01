@@ -2,28 +2,28 @@
 import { LitElement, html, TemplateResult, css } from 'lit';
 import { HomeAssistant, fireEvent, LovelaceCardEditor, ActionConfig } from 'custom-card-helpers';
 
-import { BoilerplateCardConfig } from './types';
+import { ProjectorScreenCardConfig } from './types';
 import { customElement, property, state } from 'lit/decorators.js';
 
-@customElement('boilerplate-card-editor')
-export class BoilerplateCardEditor extends LitElement implements LovelaceCardEditor {
+@customElement('projector-screen-card-editor')
+export class ProjectorScreenCardEditor extends LitElement implements LovelaceCardEditor {
   @property({ attribute: false }) public hass!: HomeAssistant;
 
-  @state() private _config?: BoilerplateCardConfig;
+  @state() private _config?: ProjectorScreenCardConfig;
 
   @state() private _openSection = 'entity';
 
   private _configValueTarget(
     ev: Event,
-  ): (EventTarget & { configValue?: keyof BoilerplateCardConfig; value?: string; checked?: boolean }) | null {
+  ): (EventTarget & { configValue?: keyof ProjectorScreenCardConfig; value?: string; checked?: boolean }) | null {
     return ev.target as EventTarget & {
-      configValue?: keyof BoilerplateCardConfig;
+      configValue?: keyof ProjectorScreenCardConfig;
       value?: string;
       checked?: boolean;
     };
   }
 
-  public setConfig(config: BoilerplateCardConfig): void {
+  public setConfig(config: ProjectorScreenCardConfig): void {
     // Deep clone and ensure proper action defaults
     this._config = {
       ...structuredClone(config),
@@ -31,13 +31,6 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
       tap_action: config.tap_action || { action: 'more-info' },
       hold_action: config.hold_action || { action: 'none' },
       double_tap_action: config.double_tap_action || { action: 'none' },
-      // Appearance defaults
-      card_style: config.card_style || 'default',
-      layout: config.layout || 'vertical',
-      display_mode: config.display_mode || 'card',
-      // Display defaults
-      show_timestamps: config.show_timestamps ?? true,
-      attribute_limit: config.attribute_limit ?? 3,
     };
     this.requestUpdate();
   }
@@ -58,7 +51,7 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
         html`
           <ha-selector
             .hass=${this.hass}
-            .selector=${{ entity: {} }}
+            .selector=${{ entity: { filter: { domain: 'cover' } } }}
             .value=${this._config?.entity || ''}
             label="Entity (Required)"
             .configValue=${'entity'}
@@ -90,22 +83,6 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
             label="Icon (Optional)"
             @value-changed=${this._valueChanged}
           ></ha-icon-picker>
-          <ha-selector
-            .hass=${this.hass}
-            .selector=${{ boolean: {} }}
-            .value=${this._config?.show_warning ?? false}
-            label="Show Warning"
-            .configValue=${'show_warning'}
-            @value-changed=${this._selectorChanged}
-          ></ha-selector>
-          <ha-selector
-            .hass=${this.hass}
-            .selector=${{ boolean: {} }}
-            .value=${this._config?.show_error ?? false}
-            label="Show Error"
-            .configValue=${'show_error'}
-            @value-changed=${this._selectorChanged}
-          ></ha-selector>
         `,
       )}
       ${this._renderSection(
@@ -144,87 +121,11 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
         html`
           <ha-selector
             .hass=${this.hass}
-            .selector=${{
-              select: {
-                options: [
-                  { value: 'default', label: 'Default' },
-                  { value: 'compact', label: 'Compact — condensed spacing' },
-                  { value: 'detailed', label: 'Detailed — larger text & icons' },
-                  { value: 'minimal', label: 'Minimal — entity row only' },
-                ],
-                mode: 'list',
-              },
-            }}
-            .value=${this._config.card_style || 'default'}
-            label="Card Style"
-            .configValue=${'card_style'}
-            .required=${false}
-            @value-changed=${this._selectorChanged}
-          ></ha-selector>
-          <ha-selector
-            .hass=${this.hass}
             .selector=${{ color_rgb: {} }}
             .value=${this._config.accent_color || null}
             label="Accent Color"
             .configValue=${'accent_color'}
             .required=${false}
-            @value-changed=${this._selectorChanged}
-          ></ha-selector>
-          <ha-selector
-            .hass=${this.hass}
-            .selector=${{
-              select: {
-                options: [
-                  { value: 'vertical', label: 'Vertical — stacked (default)' },
-                  { value: 'horizontal', label: 'Horizontal — icon, info & actions in one row' },
-                ],
-                mode: 'list',
-              },
-            }}
-            .value=${this._config.layout || 'vertical'}
-            label="Layout"
-            .configValue=${'layout'}
-            .required=${false}
-            @value-changed=${this._selectorChanged}
-          ></ha-selector>
-          <ha-selector
-            .hass=${this.hass}
-            .selector=${{
-              select: {
-                options: [
-                  { value: 'card', label: 'Card — full ha-card with header' },
-                  { value: 'badge', label: 'Badge — compact inline chip' },
-                ],
-                mode: 'list',
-              },
-            }}
-            .value=${this._config.display_mode || 'card'}
-            label="Display Mode"
-            .configValue=${'display_mode'}
-            .required=${false}
-            @value-changed=${this._selectorChanged}
-          ></ha-selector>
-        `,
-      )}
-      ${this._renderSection(
-        'display',
-        'Display',
-        html`
-          <ha-selector
-            .hass=${this.hass}
-            .selector=${{ number: { min: 0, max: 10, step: 1, mode: 'slider' } }}
-            .value=${this._config.attribute_limit ?? 3}
-            label="Attribute Limit"
-            .configValue=${'attribute_limit'}
-            .required=${false}
-            @value-changed=${this._selectorChanged}
-          ></ha-selector>
-          <ha-selector
-            .hass=${this.hass}
-            .selector=${{ boolean: {} }}
-            .value=${this._config?.show_timestamps ?? true}
-            label="Show Timestamps"
-            .configValue=${'show_timestamps'}
             @value-changed=${this._selectorChanged}
           ></ha-selector>
         `,
@@ -293,7 +194,7 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
       return;
     }
     const target = ev.target as any;
-    const configValue = target.configValue as keyof BoilerplateCardConfig;
+    const configValue = target.configValue as keyof ProjectorScreenCardConfig;
     if (!configValue) {
       return;
     }
@@ -332,7 +233,7 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
 
     // Handle action updates - ensure we always have a valid action object
     if (newAction && newAction.action) {
-      updatedConfig[configValue as keyof BoilerplateCardConfig] = newAction;
+      updatedConfig[configValue as keyof ProjectorScreenCardConfig] = newAction;
     } else {
       // Set appropriate default if action is cleared/invalid
       const defaults = {
@@ -340,7 +241,9 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
         hold_action: { action: 'none' },
         double_tap_action: { action: 'none' },
       };
-      updatedConfig[configValue as keyof BoilerplateCardConfig] = defaults[configValue as keyof typeof defaults] || {
+      updatedConfig[configValue as keyof ProjectorScreenCardConfig] = defaults[
+        configValue as keyof typeof defaults
+      ] || {
         action: 'none',
       };
     }
@@ -412,6 +315,6 @@ export class BoilerplateCardEditor extends LitElement implements LovelaceCardEdi
 }
 
 // Explicit element registration as fallback
-if (!customElements.get('boilerplate-card-editor')) {
-  customElements.define('boilerplate-card-editor', BoilerplateCardEditor);
+if (!customElements.get('projector-screen-card-editor')) {
+  customElements.define('projector-screen-card-editor', ProjectorScreenCardEditor);
 }
