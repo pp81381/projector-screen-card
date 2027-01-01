@@ -13,7 +13,6 @@ export interface ProjectorScreenCardConfig extends LovelaceCardConfig {
   test_gui?: boolean;
   entity?: string;
   area?: string;
-  icon?: string;
   tap_action?: ActionConfig;
   hold_action?: ActionConfig;
   double_tap_action?: ActionConfig;

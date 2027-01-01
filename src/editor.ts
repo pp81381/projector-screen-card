@@ -76,13 +76,6 @@ export class ProjectorScreenCardEditor extends LitElement implements LovelaceCar
             .required=${false}
             @value-changed=${this._selectorChanged}
           ></ha-selector>
-          <ha-icon-picker
-            .hass=${this.hass}
-            .value=${this._config?.icon || ''}
-            .configValue=${'icon'}
-            label="Icon (Optional)"
-            @value-changed=${this._valueChanged}
-          ></ha-icon-picker>
         `,
       )}
       ${this._renderSection(
@@ -259,7 +252,6 @@ export class ProjectorScreenCardEditor extends LitElement implements LovelaceCar
       css`
         /* ── Controls inside accordion bodies ── */
         ha-area-picker,
-        ha-icon-picker,
         ha-selector {
           margin-bottom: 16px;
           display: block;

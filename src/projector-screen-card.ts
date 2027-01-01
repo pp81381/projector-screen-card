@@ -8,7 +8,7 @@ import {
   ActionHandlerEvent, // Event type fired by the action-handler directive
   handleAction, // Utility: routes an action (toggle, more-info, navigate…) to the right HA call
   LovelaceCardEditor, // Interface your editor element must implement
-  computeIcon, // Derives the MDI icon for an entity (falls back to domain default)
+  stateIcon, // Derives the MDI icon for an entity (falls back to domain default)
   computeDomain, // Returns the domain of an entity_id (e.g. 'light' for 'light.kitchen')
 } from 'custom-card-helpers'; // Community-maintained helpers: https://github.com/custom-cards/custom-card-helpers
 
@@ -216,7 +216,7 @@ export class ProjectorScreenCard extends LitElement {
   private _renderContent(stateObj: HassEntityState): TemplateResult {
     return html`
       <div class="card-content">
-        ${this._renderEntityRow(stateObj)} ${this._renderAttributes(stateObj)} ${this._renderActionButtons(stateObj)}
+        ${this._renderEntityRow(stateObj)} ${this._renderAttributes(stateObj)}
       </div>
     `;
   }
@@ -224,15 +224,14 @@ export class ProjectorScreenCard extends LitElement {
   // _renderEntityRow shows the entity's icon, name, and state in a single row.
   private _renderEntityRow(stateObj: HassEntityState): TemplateResult {
     return html`
-      <div class="entity-row clickable-row" @click=${this._handleEntityClick}>
+      <div class="entity-row">
         <div class="icon">
-          <ha-icon .icon=${computeIcon(stateObj, this.config.icon)}></ha-icon>
+          <ha-icon icon=${stateIcon(stateObj)}></ha-icon>
         </div>
         <div class="entity-info">
           <div class="name">${this.hass.formatEntityName?.(stateObj) ?? ''}</div>
           <div class="state">${this.hass.formatEntityState?.(stateObj) ?? ''}</div>
         </div>
-        <div class="entity-actions"><div class="toggle-hint">Tap to toggle</div></div>
       </div>
     `;
   }
@@ -248,38 +247,6 @@ export class ProjectorScreenCard extends LitElement {
     if (this.hass && this.config && ev.detail.action) {
       handleAction(this, this.hass, this.config, ev.detail.action);
     }
-  }
-
-  // _handleEntityClick demonstrates direct service calls without going through
-  // the configured tap_action. It shows how to branch on entity domain and call
-  // the appropriate HA service.
-  //
-  // In a real card you'd typically rely on handleAction() with tap_action instead
-  // of writing domain-specific logic here — this is for educational purposes.
-  private _handleEntityClick(ev: Event): void {
-    ev.stopPropagation();
-    if (!this.config.entity || !this.hass) return;
-
-    const stateObj = this.hass.states[this.config.entity];
-    if (!stateObj) return;
-
-    const coverState = stateObj.state;
-    const service = coverState === 'open' ? 'close_cover' : 'open_cover';
-    this._callService('cover', service, { entity_id: this.config.entity });
-  }
-
-  private _callService(domain: string, service: string, serviceData: Record<string, unknown>): void {
-    this.hass.callService(domain, service, serviceData);
-  }
-
-  private _showMoreInfo(entityId: string): void {
-    const event = new Event('hass-more-info', {
-      bubbles: true,
-      composed: true,
-    });
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (event as any).detail = { entityId };
-    this.dispatchEvent(event);
   }
 
   private _showWarning(warning: string): TemplateResult {
@@ -321,59 +288,6 @@ export class ProjectorScreenCard extends LitElement {
     `;
   }
 
-  // _renderActionButtons exists purely to demonstrate the different action
-  // mechanisms available in HA custom cards. In a production card you would
-  // replace (or remove) this section with domain-appropriate controls.
-  // TODO: Remove or replace this method with the controls your card actually needs.
-  private _renderActionButtons(stateObj: HassEntityState): TemplateResult {
-    return html`
-      <div class="action-buttons">
-        <div class="action-section">
-          <h4>Action Examples:</h4>
-
-          <button
-            class="action-button primary"
-            @click=${() => this._showMoreInfo(stateObj.entity_id)}
-            title="Tap Action: More Info"
-          >
-            <ha-icon icon="mdi:information"></ha-icon>
-            More Info
-          </button>
-
-          <button
-            class="action-button toggle"
-            @click=${() => this._callService('cover', 'open_cover', { entity_id: stateObj.entity_id })}
-          >
-            <ha-icon icon="mdi:arrow-up"></ha-icon>
-            Open
-          </button>
-
-          <button
-            class="action-button toggle"
-            @click=${() => this._callService('cover', 'close_cover', { entity_id: stateObj.entity_id })}
-          >
-            <ha-icon icon="mdi:arrow-down"></ha-icon>
-            Close
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  private _getConfiguredActions(): string {
-    const actions = [];
-    if (this.config.tap_action && this.config.tap_action.action !== 'none') {
-      actions.push(`Tap: ${this.config.tap_action.action}`);
-    }
-    if (this.config.hold_action && this.config.hold_action.action !== 'none') {
-      actions.push(`Hold: ${this.config.hold_action.action}`);
-    }
-    if (this.config.double_tap_action && this.config.double_tap_action.action !== 'none') {
-      actions.push(`Double-tap: ${this.config.double_tap_action.action}`);
-    }
-    return actions.length > 0 ? actions.join(', ') : 'None configured';
-  }
-
   // Styles are encapsulated inside the Shadow DOM — they cannot leak out and
   // external page styles cannot leak in (except for CSS custom properties).
   //
@@ -405,22 +319,6 @@ export class ProjectorScreenCard extends LitElement {
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
 
-      .clickable-row {
-        cursor: pointer;
-        border-radius: 8px;
-        padding: 8px;
-        margin: -8px;
-        transition: background-color 0.2s ease-in-out;
-      }
-
-      .clickable-row:hover {
-        background-color: var(--secondary-background-color);
-      }
-
-      .clickable-row:active {
-        background-color: var(--divider-color);
-      }
-
       .entity-row {
         display: flex;
         align-items: center;
@@ -434,10 +332,6 @@ export class ProjectorScreenCard extends LitElement {
         transition: color 0.2s ease-in-out;
       }
 
-      .clickable-row:hover .icon {
-        color: var(--card-accent-color, var(--primary-color));
-      }
-
       .icon ha-icon {
         width: 24px;
         height: 24px;
@@ -445,21 +339,6 @@ export class ProjectorScreenCard extends LitElement {
 
       .entity-info {
         flex: 1;
-      }
-
-      .entity-actions {
-        opacity: 0;
-        transition: opacity 0.2s ease-in-out;
-        font-size: 12px;
-        color: var(--secondary-text-color);
-      }
-
-      .entity-row:hover .entity-actions {
-        opacity: 1;
-      }
-
-      .toggle-hint {
-        font-style: italic;
       }
 
       .name {
@@ -499,72 +378,6 @@ export class ProjectorScreenCard extends LitElement {
       .attr-value {
         font-weight: 500;
         color: var(--primary-text-color);
-      }
-
-      /* Action buttons styling */
-      .action-buttons {
-        margin: 16px 0;
-        padding: 16px;
-        background: var(--card-background-color);
-        border: 1px solid var(--divider-color);
-        border-radius: 8px;
-      }
-
-      .action-section h4 {
-        margin: 0 0 12px 0;
-        color: var(--primary-text-color);
-        font-size: 14px;
-        font-weight: 500;
-      }
-
-      .action-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        margin: 4px 4px 4px 0;
-        border: none;
-        border-radius: 16px;
-        font-size: 12px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.2s ease-in-out;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        vertical-align: middle;
-      }
-
-      .action-button ha-icon {
-        display: block;
-        margin: 0;
-      }
-
-      .action-button.primary {
-        background: var(--primary-color);
-        color: var(--text-primary-color);
-      }
-
-      .action-button.primary:hover {
-        background: var(--primary-color);
-        filter: brightness(1.1);
-        transform: translateY(-1px);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      }
-
-      .action-button.toggle {
-        background: var(--success-color, #4caf50);
-        color: white;
-      }
-
-      .action-button.toggle:hover {
-        background: var(--success-color, #45a049);
-        transform: translateY(-1px);
-        box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
-      }
-
-      .action-button:active {
-        transform: translateY(0);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
       }
 
       /* ── Skeleton / loading UI ───────────────────────────────── */
@@ -627,16 +440,8 @@ export class ProjectorScreenCard extends LitElement {
 
       /* ── Responsive ─────────────────────────────────────────── */
       @media (max-width: 600px) {
-        .action-button {
-          font-size: 11px;
-          padding: 6px 10px;
-        }
         .entity-row {
           margin-bottom: 12px;
-        }
-        .action-buttons {
-          margin: 12px 0;
-          padding: 12px;
         }
       }
     `;

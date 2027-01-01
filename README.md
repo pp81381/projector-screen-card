@@ -71,7 +71,6 @@ entity: light.living_room
 type: custom:projector-screen-card
 entity: light.living_room
 name: Living Room
-icon: mdi:ceiling-light
 accent_color: [255, 152, 0]
 tap_action:
   action: toggle
@@ -93,7 +92,6 @@ double_tap_action:
 | `type`         | string  | **Required** | `custom:projector-screen-card`                   |                      |
 | `entity`       | string  | **Optional** | Primary HA entity ID                             | `none`               |
 | `name`         | string  | **Optional** | Card title override                              | Entity friendly name |
-| `icon`         | string  | **Optional** | MDI icon override (e.g. `mdi:lightbulb`)         | Domain default       |
 | `area`         | string  | **Optional** | HA area to associate with the card               | `none`               |
 
 ### Actions
