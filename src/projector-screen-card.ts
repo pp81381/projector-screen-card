@@ -182,9 +182,11 @@ export class ProjectorScreenCard extends LitElement {
       >
         ${this._renderContent(stateObj)}
         <ha-ripple
-          .disabled=${!hasAction(this.config.tap_action) &&
-          !hasAction(this.config.hold_action) &&
-          !hasAction(this.config.double_tap_action)}
+          .disabled=${
+            !hasAction(this.config.tap_action) &&
+            !hasAction(this.config.hold_action) &&
+            !hasAction(this.config.double_tap_action)
+          }
         ></ha-ripple>
       </ha-card>
     `;
@@ -214,9 +216,7 @@ export class ProjectorScreenCard extends LitElement {
   private _renderContent(stateObj: HassEntityState): TemplateResult {
     return html`
       <div class="card-content">
-        ${this._renderEntityRow(stateObj)}
-        ${this._renderAttributes(stateObj)}
-        ${this._renderActionButtons(stateObj)}
+        ${this._renderEntityRow(stateObj)} ${this._renderAttributes(stateObj)} ${this._renderActionButtons(stateObj)}
       </div>
     `;
   }
@@ -229,8 +229,8 @@ export class ProjectorScreenCard extends LitElement {
           <ha-icon .icon=${computeIcon(stateObj, this.config.icon)}></ha-icon>
         </div>
         <div class="entity-info">
-          <div class="name">${this.hass.formatEntityName?.(stateObj) ?? ""}</div>
-          <div class="state">${this.hass.formatEntityState?.(stateObj) ?? ""}</div>
+          <div class="name">${this.hass.formatEntityName?.(stateObj) ?? ''}</div>
+          <div class="state">${this.hass.formatEntityState?.(stateObj) ?? ''}</div>
         </div>
         <div class="entity-actions"><div class="toggle-hint">Tap to toggle</div></div>
       </div>
@@ -300,8 +300,7 @@ export class ProjectorScreenCard extends LitElement {
   // _renderAttributes shows a subset of entity attributes.
   private _renderAttributes(stateObj: HassEntityState): TemplateResult {
     const importantAttrs = ['is_closed', 'current_position'];
-    const attrs = Object.entries(stateObj.attributes)
-      .filter(([key, _]) => importantAttrs.includes(key))
+    const attrs = Object.entries(stateObj.attributes).filter(([key, _]) => importantAttrs.includes(key));
 
     if (attrs.length === 0) {
       return html``;
